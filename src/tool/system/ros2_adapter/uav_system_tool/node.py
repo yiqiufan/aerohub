@@ -163,7 +163,28 @@ class SystemTool(Node):
         self.uncertain = False
         self.pending_service = None
         if response is None or not response.success:
-            raise RuntimeError('platform service rejected request')
+            # Native Land may already have disarmed while our armed sample is
+            # still in flight. Reconcile only that idempotent operation, never
+            # arming/offboard rejection or a missing service response. Require
+            # a source sample at/after this response and received afterwards;
+            # an old cached disarmed flag is not completion evidence.
+            if response is None or client is not self.arming or value is not False:
+                raise RuntimeError('platform service rejected request')
+            reply_wall = time.monotonic()
+            reply_ns = self.get_clock().now().nanoseconds
+            def measured_disarmed():
+                samples = self.snapshot()
+                if not self.fresh(samples):
+                    return False
+                platform, received = samples['platform']
+                stamp = platform.header.stamp.sec*1_000_000_000+platform.header.stamp.nanosec
+                return (received > reply_wall and stamp >= reply_ns and not platform.armed and
+                        platform.status.state in (PlatformStatus.LANDED, PlatformStatus.DISARMED))
+            try:
+                self.wait(measured_disarmed, handle, min(deadline, reply_wall+self.age),
+                          require_state=False, cancel=cancel)
+            except TimeoutError as error:
+                raise RuntimeError('disarm rejected and no new measured disarmed state') from error
         self.wait(lambda:self.fresh(self.snapshot()), handle, deadline,
                   require_state=False, cancel=cancel)
 
