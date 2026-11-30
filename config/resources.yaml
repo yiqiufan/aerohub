@@ -11,6 +11,8 @@ resources:
     path: ~/UE_installed_build/Engine/Binaries/Linux/UnrealEditor
   airsim_source:
     path: ~/AirSim
+  airsim_playground:
+    path: ../artifacts/airsim/playground-linux/LinuxNoEditor/Blocks/Binaries/Linux/Blocks
   airsim_nh:
     path: ~/AirSim/scenes/nh/AirSimNH/Binaries/Linux/AirSimNH
   # Development entry: upstream docs, Python APIs, core and UE implementation.
