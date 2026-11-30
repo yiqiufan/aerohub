@@ -7,6 +7,7 @@ setup(
         ("share/uav_inference", ["package.xml"]),
     ],
     entry_points={"console_scripts": [
+        "navrl_node = uav_inference.navrl_node:main",
         "grounding_dino_node = uav_inference.grounding_dino_node:main",
         "yopo_tracker_node = uav_inference.yopo_tracker_node:main",
     ]},
