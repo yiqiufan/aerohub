@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>uav_follow_reference_velocity</name>
+  <version>0.1.0</version>
+  <description>Experimental external-velocity FollowReference plugin; deployment arbitration pending.</description>
+  <maintainer email="maintainers@air-suck.org">AeroHub contributors</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>rosidl_default_generators</build_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <depend>as2_behaviors_motion</depend>
+  <depend>as2_behavior</depend>
+  <depend>as2_motion_reference_handlers</depend>
+  <depend>as2_core</depend>
+  <depend>as2_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>std_srvs</depend>
+  <depend>rclcpp_components</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>builtin_interfaces</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>uav_motion_resource</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

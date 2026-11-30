@@ -5,7 +5,10 @@ description: 迁移或复现无人机 Planner 时使用；识别计划产物与�
 
 # 迁移无人机 Planner
 
-本 Skill 只保存 Planner 特有决策，通用工作交给对应 Skill。过程记录在 `skill/temp/<planner>/`，证据在 `log/<planner>/`。
+本 Skill 只保存 Planner 特有决策，通用工作交给对应 Skill。过程记录和保留证据在 `dev/<planner>/`；`log/` 仅用于可清理输出。
+
+学习策略、反应式速度输出或独立安全过滤器迁移时，先读
+[反应式策略迁移](references/reactive-policy-migration.md)，冻结语义差异、输入版本与执行边界。
 
 ## 1. 冻结 Planner 能力
 

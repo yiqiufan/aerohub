@@ -11,10 +11,18 @@ description: 按原生 Aerostack2 扩展约定实现 Planner、Behavior、State 
 
 ## 四类实现规则
 
-- Planner：当前通过扩展 FollowPath/FollowTimedPath 适配。算法保留在 `src/tool/navigation/planner/<算法>/`，Adapter 生成执行 Goal 并处理 Feedback、Result、取消和机群协调；不把算法整个搬进执行 Behavior，也不直接绕过它发布运动参考。Adapter 发布的 TimedTrajectorySegment 使用机群 NED 契约，由框架统一做一次 NED→本机 ENU/odom 转换；Adapter 不得抢先转 ENU，否则下游再转一次会把首点放到错误坐标并触发 Behavior 的连续性拒绝。
+- Planner：先按算法真实产物选择执行接口。已有时间化轨迹链通过扩展 FollowPath/FollowTimedPath 适配。算法保留在 `src/tool/navigation/planner/<算法>/`，Adapter 生成执行 Goal 并处理 Feedback、Result、取消和机群协调；不把算法整个搬进执行 Behavior，也不直接绕过它发布运动参考。Adapter 发布的 TimedTrajectorySegment 使用机群 NED 契约，由框架统一做一次 NED→本机 ENU/odom 转换；Adapter 不得抢先转 ENU，否则下游再转一次会把首点放到错误坐标并触发 Behavior 的连续性拒绝。
 - Behavior：先检查现有能力。不能满足功能需求时，按原生 `as2_behavior::BehaviorServer<ActionT>` 等约定创建，放在 `src/behavior/<行为>/`。既有 FollowPath 扩展保留原入口和时间化入口的互斥；不能通过取终点或忽略时间来伪造完整轨迹兼容。非 final 时间化段覆盖耗尽即判 `TRAJECTORY_EXPIRED` 是既有契约，不能为让某条滚动链通过而放宽该契约；段时长与上游产出周期不匹配时，优先在 Adapter 层延长保持尾段并用已发布段的参考末点作为下一滚动段交接点（见 `uav-adapt-planner`），而不是改行为层的过期/连续性门槛。
 - State Estimator：按原生插件机制复用或新增。读取实际基类、原生示例、loader、plugins.xml、CMake 导出与 launch。外部算法可独立运行，由插件消费其结果并提供 pose/twist/TF；不要求重复 EKF。代码放在 `src/basic_function/state_estimator/<算法>/`。
 - Perception：优先复用原生能力，不满足时扩展原生功能，仍不适合再独立实现。检查 `as2_map_server` 和 `as2_behaviors_object_perception` 实际能力；允许不同环境表示，不强制经过二维地图服务器。适配与接口归入 `src/basic_function/perception/<能力>/`。
+
+速度、姿态或角速度策略不默认转换为时间化路径。沿锁定版本的 Behavior 插件、
+Action 更新和 motion reference handler 核查实际能力；区分“已有 Behavior 可直接用”、
+“有原生 handler 可用于扩展 Behavior”和“当前实现缺失”。例如 SpeedMotion 提供速度
+加 yaw angle/yaw speed 命令，不自动代表 FollowReference 已具备外部速度流接口。
+复用或扩展时分别核对坐标、采样时间、更新、取消、保持、断流 watchdog 和运动资源互斥；
+不得让 Planner 直接调用 handler 绕过 Behavior。仅查一个项目自建消息不支持某字段，
+不足以判定 AS2 执行层不支持该控制模式。
 
 ## 加载与运行边界
 
@@ -89,3 +97,12 @@ Mountains 实测在车底碰撞时仍持续收到约0.485m/s向上速度，实�
 ## 滚动 Planner 与时间化执行
 
 首条轨迹通过 FollowTimedPath Action 获取执行权，后续对同一任务执行 modify。在最后获接纳的曲线上按未来切入时间求位置、速度和加速度作为新轨迹的边界，保留原时间基准；收到接纳确认才更新承诺曲线。分别验证提交接纳、实际执行参考和故障停止三项。Following 对观测会话的管理见 [ROS 适配](../uav-adapt-ros/SKILL.md#共享目标状态适配)。
+
+## 严格运动门与跨语言边界
+
+认证服务与C++执行门必须对同一命令采用一致的速度/数值契约。临界浮点反例应在
+实际C++门与发布方两侧重放；double平方和可能把数学边界内的向量误判越限。
+可用更高精度累加修复比较实现，但不得放宽门限。需要修正动作的舍入时，在native
+认证前完成并重新验证全部约束；Behavior保留拒绝语义，不在认证后偷偷缩放。
+分别核算源测量年龄、计算返回年龄、流命令间隔和wall寿命，不用一个“过期”概括所有原因。
+接口/ABI变更后重编全部消费者，核对真实加载的插件与镜像，而非只看源码修改。

@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/Zhefan-Xu/NavRL.git",
+  "commit": "3725bcc2e7c1be4ecf1455d922299ae85042603a",
+  "role": "native C++ perception migration; no model weights or training sources",
+  "baseline_files": {
+    "include/onboard_detector/utils.h": "e7611b6e5409db3a10a17197d4bd2ef0d4fc43091795deaea9f316ba393e792a",
+    "include/onboard_detector/dynamicDetector.cpp": "222c7acdf0d7e7926639c41e0cf86f4f44d5c675dfdab091f966b08d79341c07",
+    "include/onboard_detector/dynamicDetector.h": "e4aa58f6e868eaf38a8fc3f324e9bc254e7fc10396d8244419743dc531251c2f",
+    "include/onboard_detector/tracking/kalmanFilter.cpp": "1c495af7c8a34a231baa418a01a1a3ed5d1b6164c20b0b588ceabd113873a035",
+    "include/onboard_detector/tracking/kalmanFilter.h": "045c2a8e4c2cc4ebb9f58b38d30d896ca19c5324bcb2d56e4ef640260f689bf7",
+    "include/onboard_detector/detectors/dbscan.cpp": "513771670effd9ea8f579eb8bbfcdecec3aa8be890cf8a84375994cd9319526b",
+    "include/onboard_detector/detectors/uvDetector.h": "60b791c30b4b45eee32abd8ff15e1b9f4824a4282e756bfcdb93711870e2755a",
+    "include/onboard_detector/detectors/uvDetector.cpp": "a7185c73c4f9afa484c40847ab65704f334b529d55d1ead445ea170d2b551556",
+    "include/onboard_detector/detectors/dbscan.h": "11e262849fca54403f6bfb5e4de1f8565e68e3b46dff6135a920f89aa98f4fc4",
+    "src/dynamic_detector_node.cpp": "3f177c3af86ee5f06e2fbe56bec7fcd34a26b337dd2b0bc34b34480117f339fe",
+    "srv/GetDynamicObstacles.srv": "1c280277dade569d4cf0210b168b8527dcaa5c495dcf672124ab83b267cfeae4",
+    "cfg/yolo_detector_param.yaml": "e98c6b80dd520dff312e4439d7c5d3bb086ea0383ae0103e3d82bbff671ceb98",
+    "cfg/dynamic_detector_param.yaml": "faa82c939a8eacf454b323766680a80ce7ceda135a762647218afdc9e6e7f80b",
+    "CMakeLists.txt": "c980dbac84fe33ce2f3224adfbf4cbf17cf135f9ee070a8e5b17fc883ea20b65",
+    "package.xml": "813b81df8dde7cefb46d905e6b55c0f122b5baa6d4163410945c87e34f79fed9"
+  }
+}

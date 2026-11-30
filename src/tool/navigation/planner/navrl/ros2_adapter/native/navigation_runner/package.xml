@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>navigation_runner</name>
+  <version>0.1.0</version>
+  <description>AeroHub native NavRL safe-action service.</description>
+  <maintainer email="maintainers@air-suck.org">AeroHub contributors</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>onboard_detector</depend>
+  <depend>map_manager</depend>
+  <depend>visualization_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>uav_planner_interfaces</exec_depend>
+  <exec_depend>uav_follow_reference_velocity</exec_depend>
+  <exec_depend>as2_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>uav_inference_interfaces</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

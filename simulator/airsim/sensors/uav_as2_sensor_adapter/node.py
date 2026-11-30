@@ -195,7 +195,9 @@ class SensorNode(Node):
     def camera(self, name, frame, requests, publishers, captures, lock, rpc):
         started = time.monotonic()
         sim_started = self.get_clock().now().nanoseconds
-        responses = rpc.call('simGetImages', requests, self.vehicle, False)
+        rpc_timing = {}
+        responses = (rpc.call('simGetImages', requests, self.vehicle, False, timing=rpc_timing)
+                     if self.timing else rpc.call('simGetImages', requests, self.vehicle, False))
         acquired = time.monotonic()
         sim_acquired = self.get_clock().now().nanoseconds
         if len(responses) != len(requests):
@@ -242,6 +244,7 @@ class SensorNode(Node):
                         wall=started, sim_start_ns=sim_started,
                         sim_acquired_ns=sim_acquired,
                         rpc_wall_s=acquired - started,
+                        rpc_transport=rpc_timing,
                         conversion_wall_s=conversion_finished - acquired,
                         publish_wall_s=time.monotonic() - conversion_finished,
                         bytes=len(data))) + '\n')

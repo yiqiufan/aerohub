@@ -1,0 +1,7 @@
+<library path="follow_reference_velocity_plugin">
+  <class name="follow_reference_plugin_external_velocity::Plugin"
+         type="follow_reference_plugin_external_velocity::Plugin"
+         base_class_type="follow_reference_base::FollowReferenceBase">
+    <description>Session-bound external speed execution, requires runtime lease authority.</description>
+  </class>
+</library>

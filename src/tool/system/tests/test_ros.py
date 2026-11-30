@@ -42,6 +42,12 @@ class Platform(Node):
         self.mode_delay = 0.
         self.fail = False
         self.publishing = True
+        self.land_keeps_armed = False
+        self.reject_disarm = False
+        self.disarm_effect = False
+        self.reject_arm = False
+        self.freeze_disarm_stamp = False
+        self.frozen_stamp = None
         self.calls = []
         group = ReentrantCallbackGroup()
         self.platform = self.create_publisher(PlatformInfo,'platform/info',qos_profile_sensor_data)
@@ -57,7 +63,7 @@ class Platform(Node):
     def publish(self):
         if not self.publishing:
             return
-        stamp = self.get_clock().now().to_msg()
+        stamp = self.frozen_stamp or self.get_clock().now().to_msg()
         platform = PlatformInfo(connected=True,armed=self.armed,offboard=self.offboard)
         platform.header.stamp = stamp
         platform.status.state = self.state
@@ -72,6 +78,16 @@ class Platform(Node):
 
     def arm(self, request, response):
         self.calls.append(('arm',request.data))
+        if request.data and self.reject_arm:
+            response.success = False
+            return response
+        if not request.data and self.reject_disarm:
+            if self.disarm_effect:
+                self.armed = False; self.state = PlatformStatus.DISARMED
+            if self.freeze_disarm_stamp:
+                self.frozen_stamp = self.get_clock().now().to_msg()
+            response.success = False
+            return response
         self.armed = request.data
         self.state = PlatformStatus.LANDED if request.data else PlatformStatus.DISARMED
         response.success = True
@@ -109,7 +125,7 @@ class Platform(Node):
 
     def land(self, handle):
         self.calls.append(('land',handle.request.land_speed))
-        self.height, self.state, self.armed = 0., PlatformStatus.LANDED, False
+        self.height, self.state, self.armed = 0., PlatformStatus.LANDED, self.land_keeps_armed
         handle.succeed()
         return Land.Result(land_success=True)
 
@@ -176,6 +192,34 @@ class RosTests(unittest.TestCase):
         self.assertTrue(state.result().fresh)
         self.assertFalse(state.result().busy)
         self.assertEqual([x[0] for x in self.peer.calls],['arm','offboard','takeoff','land'])
+
+    def test_rejected_disarm_with_new_measured_disarmed_state(self):
+        self.result(self.client.takeoff())
+        self.peer.land_keeps_armed = True
+        self.peer.reject_disarm = self.peer.disarm_effect = True
+        result = self.result(self.client.land())
+        self.assertTrue(result.success and result.disarmed and result.stop_confirmed, result.reason)
+        self.assertIn(('arm', False), self.peer.calls)
+
+    def test_rejected_disarm_still_armed_does_not_succeed(self):
+        self.result(self.client.takeoff())
+        self.peer.land_keeps_armed = self.peer.reject_disarm = True
+        result = self.result(self.client.land())
+        self.assertFalse(result.success or result.disarmed, result.reason)
+
+    def test_rejected_disarm_with_old_source_stamp_does_not_succeed(self):
+        self.result(self.client.takeoff())
+        self.peer.land_keeps_armed = True
+        self.peer.reject_disarm = self.peer.disarm_effect = True
+        self.peer.freeze_disarm_stamp = True
+        result = self.result(self.client.land())
+        self.assertFalse(result.success, result.reason)
+
+    def test_rejected_arming_does_not_reconcile(self):
+        self.peer.reject_arm = True
+        result = self.result(self.client.takeoff())
+        self.assertFalse(result.success, result.reason)
+        self.assertFalse(any(name=='takeoff' for name,_ in self.peer.calls))
 
     def test_platform_service_pause_reacquires_fresh_state_before_takeoff(self):
         self.peer.mode_delay = 1.

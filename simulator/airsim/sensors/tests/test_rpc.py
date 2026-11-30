@@ -67,6 +67,20 @@ class RpcTests(unittest.TestCase):
             self.assertEqual(len(recovered.sent), 1)
             rpc.close()
 
+    def test_opt_in_timing_separates_first_byte_from_fragmented_decode(self):
+        packed = response(1, {'stamp': 123, 'pixels': [1., 2.]})
+        sock = FakeSocket([packed[:4], packed[4:]])
+        with patch('uav_as2_sensor_adapter.rpc.socket.create_connection', return_value=sock):
+            rpc = Rpc('localhost', 1)
+            timing = {}
+            self.assertEqual(rpc.call('simGetImages', timing=timing),
+                             {'stamp': 123, 'pixels': [1., 2.]})
+        self.assertEqual(timing['response_bytes'], len(packed))
+        self.assertEqual(timing['receive_chunks'], 2)
+        self.assertGreaterEqual(timing['decode_wall_s'], 0.)
+        self.assertGreaterEqual(timing['rpc_wall_s'], timing['first_byte_wall_s'])
+        self.assertGreaterEqual(timing['after_first_byte_wall_s'], timing['decode_wall_s'])
+
     def test_remote_error_invalidates_connection(self):
         sock = FakeSocket([response(1, error='bad request')])
         with patch('uav_as2_sensor_adapter.rpc.socket.create_connection',
