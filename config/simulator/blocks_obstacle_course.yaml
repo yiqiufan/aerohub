@@ -1,0 +1,45 @@
+# Course-local axes: station along UE +X, lateral along UE +Y, height above floor.
+source_map: /Game/BlocksPlaygroundCourseV8
+review_map: /Game/BlocksPlaygroundCourseV9
+replace_sections: [5]
+origin_ue_m: [151.5, 0.0, 1.1]
+clear_width_m: 12.0
+takeoff_offset_m: 1.5
+end_buffer_m: 8
+shared_surface_heights_ue_m: {floor: 1.1, wall_top: 7.1}
+sections:
+  - id: single_obstacle
+    start_m: 0
+    finish_m: 20
+    pillars_st_m: [[10, 0]]
+    reference_st_m: [[0, 0], [6, 2.5], [14, 2.5], [20, 0]]
+  - id: alternating_gaps
+    start_m: 23
+    finish_m: 58
+    # Each blocker covers the interval between the two lateral coordinates.
+    panels_st_m: [[32, -6, 2], [47, -2, 6]]
+    reference_st_m: [[23, 0], [29, 4], [35, 4], [44, -4], [50, -4], [58, 0]]
+  - id: staggered_forest
+    start_m: 61
+    finish_m: 120
+    pillars_st_m: [[67.8, -2.8], [71.1, 0], [73.7, 4.2], [77.5, -4.1], [81.0, 2.9], [84.6, -0.4], [88.3, -3.7], [93.1, 0.2], [96.4, 4.0], [100.0, -4.0], [104.2, -0.7], [108.0, 3.7], [113.3, -2.0]]
+    reference_st_m: [[61, 0], [70, 2.4], [75, 2.5], [80, 0.5], [85, 1.5], [94, 2.2], [104, 1.4], [112, 0.5], [120, 0]]
+  - id: climb_and_descend
+    start_m: 123
+    finish_m: 161
+    # Station, depth, and lower/upper heights above the floor. Each spans the corridor.
+    vertical_obstacles:
+      - {id: Block_01, station_m: 131, depth_m: 2.4, bottom_m: 0, top_m: 3.0}
+      - {id: Beam, station_m: 142, depth_m: 1.0, bottom_m: 2.6, top_m: 6.0}
+      - {id: Block_02, station_m: 153, depth_m: 2.4, bottom_m: 0, top_m: 2.8}
+    reference_sth_m: [[123, 0, 2], [129, 0, 3.7], [133, 0, 3.7], [140, 0, 1.8], [144, 0, 1.8], [151, 0, 3.5], [155, 0, 3.5], [161, 0, 2]]
+  - id: moving_obstacles
+    start_m: 164
+    finish_m: 204
+    motion:
+      duration_s: 12
+      obstacles:
+        - {id: Panel, mesh: box, station_m: 173, dimensions_m: [0.45, 4.8, 6], lateral_keys_m: [0, 2.3, 0, -2.3, 0]}
+        - {id: Pillar_01, mesh: pillar, station_m: 184, dimensions_m: [1.1, 1.1, 6], lateral_keys_m: [-1.5, -3.8, -1.5, 2.5, -1.5]}
+        - {id: Pillar_02, mesh: pillar, station_m: 194, dimensions_m: [1.1, 1.1, 6], lateral_keys_m: [1.5, 3.8, 1.5, -2.5, 1.5]}
+    reference_st_m: [[164, 0], [170, 3.8], [176, 3.8], [184, 2.8], [194, 3.0], [204, 0]]

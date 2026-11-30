@@ -1,0 +1,13 @@
+geometry_msgs/Point current_position
+float64 range
+# Zero selects latest; otherwise require this exact completed image epoch.
+builtin_interfaces/Time observation_stamp
+---
+bool success
+string error_code
+std_msgs/Header sensor_header
+std_msgs/Header state_header
+uint64 revision
+geometry_msgs/Vector3[] position
+geometry_msgs/Vector3[] velocity
+geometry_msgs/Vector3[] size

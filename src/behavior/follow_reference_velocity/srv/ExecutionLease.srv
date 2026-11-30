@@ -1,0 +1,11 @@
+# Runtime authority protocol. A client cannot grant itself ownership.
+uint8 ACQUIRE=0
+uint8 RELEASE=1
+uint8 operation
+string owner
+string session_id
+string token
+---
+bool success
+string token
+string message

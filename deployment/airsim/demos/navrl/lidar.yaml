@@ -1,0 +1,46 @@
+# Independent real AirSim ray-traced LiDAR; FRD pose is .4m above the body.
+# Current UE LiDAR takes a pose snapshot per scan (no per-point motion distortion).
+# Returns are measurements; missing rays are not manufactured obstacle points.
+# Independent camera samples every 50ms to support the unchanged 50ms join
+# window. AirSim LidarSimple update_frequency is fixed at 10Hz in this
+# scene: RotationsPerSecond is angular speed, not source publication rate.
+# Current 20rev/s and 128k points/s are a denser scan candidate; actual
+# completed map stamps remain about 102ms apart. Do not claim 20Hz LiDAR.
+# Render only pixels actually consumed by the depth detector. At half size,
+# stride 1 / margin 5 retain the previous 640x480 stride 2 / margin 10
+# normalized ray grid (90 degree horizontal FOV), without the unused pixels.
+camera:
+  width: 320
+  height: 240
+  depth_skip_pixel: 1
+  depth_filter_margin: 5
+camera_rate_hz: 20.0
+# Poll faster than the sensor update to avoid phase-aliasing scan loss.
+# Repeated source stamps are still rejected by native consumption.
+lidar_poll_rate_hz: 40.0
+sensor:
+  SensorType: 6
+  Enabled: true
+  NumberOfChannels: 32
+  Range: 8.0
+  RotationsPerSecond: 20
+  PointsPerSecond: 128000
+  HorizontalFOVStart: -180
+  HorizontalFOVEnd: 180
+  VerticalFOVUpper: 30
+  VerticalFOVLower: -30
+  X: 0.0
+  Y: 0.0
+  Z: -0.4
+  Roll: 0.0
+  Pitch: 0.0
+  Yaw: 0.0
+  DrawDebugPoints: false
+  DataFrame: SensorLocalFrame
+map:
+  map_update_period_ms: 10
+  point_cloud_topic: /drone0/sensor_measurements/Lidar/points
+  pointcloud_frame: drone0/Lidar
+  pointcloud_min_distance: 0.5
+  pointcloud_max_distance: 8.0
+  body_to_pointcloud_sensor: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.4, 0.0, 0.0, 0.0, 1.0]

@@ -19,6 +19,14 @@ src/tool/navigation/planner/
         └── native/           # 原生 Humble 移植及测试
 ```
 
+另含 AirHunt：`src/tool/navigation/planner/airhunt/`（`upstream/` 子模块 +
+`ros2_adapter/airhunt_exec_adapter/`）。AirHunt 上游 13 包仍为 ROS 1（Noetic，
+迁移卡点 K2），当前以 ROS1 基线对照形态接入：感知+规划跑上游 ROS1 栈
+（RoboStack），经 TCP 28502 轨迹段交给 `airhunt_exec_adapter` 的
+`as2_exec_proxy`，再走 AS2 follow_path 执行；见
+[Demo](demos/airhunt_cabinlake/README.md) 与
+[适配器说明](../../src/tool/navigation/planner/airhunt/ros2_adapter/airhunt_exec_adapter/README.md)。
+
 ROS 1 原始源码位于两个算法的 `upstream/` 子模块，代理位于各自的 `ros1_proxy/`；
 构建时显式选择所需包，避免 ROS 1 与 ROS 2 包混入同一 colcon 工作区。
 

@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+    plugin_name: follow_reference_plugin_external_velocity
+    run_frequency: 50.0
+    follow_reference_max_speed_x: 1.0
+    follow_reference_max_speed_y: 1.0
+    follow_reference_max_speed_z: 1.0
+    tf_timeout_threshold: 0.05
+    external_velocity.output_enabled: false
+    external_velocity.command_age: 0.15
+    external_velocity.observation_age: 0.3
+    external_velocity.state_age: 0.2
+    external_velocity.startup_timeout: 2.0
+    external_velocity.max_speed: 1.0
+    external_velocity.stop_dwell: 0.3
+    external_velocity.stop_speed: 0.1

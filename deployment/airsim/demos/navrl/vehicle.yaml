@@ -1,0 +1,13 @@
+# AirSim default BP_FlyingPawn; editor collision-enabled actor bounds measured
+# 2026-11-26: half extents [.4908471, .4908472, .1464942] m,
+# origin offset z=-.033184 m. Enclosing radius about pawn origin < .75 m.
+# A sphere covers attitude changes; this is conservative, not a hull fit.
+robot_radius_m: 0.75
+safety_distance_m: 0.3
+# Raw map queries: body radius and margin are applied once by safe_action.
+# Do not also inflate the map by the body dimensions.
+map_inflation_size_m: [0.0, 0.0, 0.0]
+# Experimental radial policy-only adjustment: .75m physical radius minus .3m
+# training collision radius. Safety still uses physical rays + .75m + .3m.
+# Candidate validation required; this is not exact volumetric inflation.
+policy_static_clearance_m: 0.45

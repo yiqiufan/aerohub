@@ -1,0 +1,27 @@
+# Project native status-bearing interface; failure output must not be executed.
+geometry_msgs/Point agent_position
+geometry_msgs/Vector3 agent_velocity
+float64 agent_size
+
+# dynamic obstacles
+geometry_msgs/Vector3[] obs_position
+geometry_msgs/Vector3[] obs_velocity
+geometry_msgs/Vector3[] obs_size
+
+# static obstacles
+float64[] laser_points
+float64 laser_range
+float64 laser_res # use the larger one among horizonal and vertical
+
+float64 max_velocity
+geometry_msgs/Vector3 rl_velocity
+# Complete occupied-volume geometry, separate from the policy ray input.
+geometry_msgs/Vector3 static_lower
+geometry_msgs/Vector3 static_upper
+geometry_msgs/Vector3[] occupied_lower
+geometry_msgs/Vector3[] occupied_upper
+---
+bool success
+string error_code
+string message
+geometry_msgs/Vector3 safe_action

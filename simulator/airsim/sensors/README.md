@@ -38,7 +38,11 @@ PX4内部IMU/GPS等仿真输入保持启用。
 大图可显式设置`camera_reliable:=true`，使Image/CameraInfo使用RELIABLE、KEEP_LAST=1；
 默认仍为sensor-data QoS。订阅者同步选择可靠QoS，仍按采集时间拒绝陈旧图像。
 `timing_file:=/可写目录/sensor-timing.jsonl`可选记录实际采集线程清单、原始stamp、
-RPC/转换/发布墙钟耗时；默认不创建计时文件。用采集stamp连接发布和接收记录，
+RPC/转换/发布墙钟耗时；默认不创建计时文件。相机记录额外含`rpc_transport`：
+`first_byte_wall_s`为调用开始至首块响应返回，`after_first_byte_wall_s`为首块至完整响应解码完成，
+`decode_wall_s`是后者内的MessagePack解码墙钟分量，不能重复相加。首块等待仍包含
+服务器捕获、处理、网络和本机调度，不能仅凭此字段判定GPU耗时。
+flight_board可用`FLIGHT_BOARD_SENSOR_TIMING_FILE`传递已有计时入口，未设置时不添加参数。用采集stamp连接发布和接收记录，
 区分源图更新不连续与DDS漏收；收到的帧延迟很低不能证明没有连续漏帧。
 
 每个车辆启动一个节点，用 `vehicle_name` 映射 AirSim 车辆，

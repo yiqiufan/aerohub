@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-11-30",
+  "decision": "user_accepted_migration_slice",
+  "scope": "NavRL policy + project native occupied-volume safety extension; original Playground stage3; 2m/s command cap",
+  "upstream_commit": "3725bcc2e7c1be4ecf1455d922299ae85042603a",
+  "image_id": "sha256:5a2b8cfc05aa89d37e99903bd37abc5f785963c7159af63f5a3f16aa60b57f97",
+  "image_tag": "aerohub/navrl:occupied-geometry-candidate",
+  "topology": "host CUDA model worker + container ROS2/AS2 + AirSim/PX4 SITL",
+  "run": "occupied-geometry-stage3-200-01",
+  "metrics": {
+    "command_limit_m_s": 2.0,
+    "navigation_duration_s": 40.119855872,
+    "net_forward_m": 59.92073965538293,
+    "net_forward_rate_m_s": 1.493543243190017,
+    "endpoint_error_m": 0.17142001355656403,
+    "exact_command_count": 1606,
+    "recorded_volume_calls": 240,
+    "captured_source_matched_epochs": 59,
+    "min_ideal_swept_clearance_m": 1.0528691655566933
+  },
+  "environment": {
+    "NAVRL_MAP_HISTORY": "1",
+    "NAVRL_MAP_DIAGNOSTICS": "1",
+    "NAVRL_SAFETY_AUDIT": "1",
+    "NAVRL_PX4_SIM_TIME": "1",
+    "NAVRL_SAFETY_PROFILE": "native_geometry",
+    "NAVRL_STATIC_RESPONSE_TIME": "0.0",
+    "NAVRL_STATIC_RESPONSE_TRAJECTORY": "0",
+    "NAVRL_ACTION_LIMIT_MPS": "2.0",
+    "NAVRL_POLICY_GEOMETRY": "sampled_spheres",
+    "NAVRL_ARRIVAL_REGION": "1",
+    "NAVRL_EXACT_INFERENCE_CACHE": "1",
+    "NAVRL_TIMING_DIAGNOSTICS": "1"
+  },
+  "limitations": [
+    "Native safety decision changed; not upstream numerical equivalence.",
+    "Local diagnostic image has temporary platform timestamp fix; reproducible Fork provenance pending.",
+    "One first1.75m/s source-cloud identity audit failed and remains unresolved.",
+    "Only stage3 migration slice accepted; final-image fault matrix and stage4/5 pending.",
+    "Recorded volume certificate covers bounded critical region and ideal constant velocity, not all physical motion."
+  ],
+  "local_evidence": "dev/navrl/evidence/occupied-geometry",
+  "documentation": "docs/navrl/验收与待办.md"
+}

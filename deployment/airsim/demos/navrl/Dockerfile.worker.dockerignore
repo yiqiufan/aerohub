@@ -1,0 +1,12 @@
+.git
+**/.git
+**/__pycache__
+**/*.pyc
+log
+dev
+**/workspace
+**/build
+**/install
+**/log
+
+**/.venv

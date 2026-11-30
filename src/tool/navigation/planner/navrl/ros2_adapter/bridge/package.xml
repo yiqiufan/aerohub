@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>uav_navrl_tool</name><version>0.1.0</version>
+  <description>NavRL public navigation and guarded Behavior producer.</description>
+  <maintainer email="maintainers@air-suck.org">AeroHub contributors</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>sensor_msgs</exec_depend><exec_depend>rclpy</exec_depend><exec_depend>navigation_runner</exec_depend>
+  <exec_depend>map_manager</exec_depend><exec_depend>onboard_detector</exec_depend>
+  <exec_depend>uav_planner_interfaces</exec_depend><exec_depend>uav_follow_reference_velocity</exec_depend>
+  <exec_depend>as2_msgs</exec_depend><exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>python3-numpy</exec_depend><exec_depend>ament_index_python</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

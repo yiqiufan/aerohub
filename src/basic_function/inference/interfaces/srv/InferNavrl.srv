@@ -1,0 +1,26 @@
+# Encoded PPO tensors only; no map queries, velocity safety or motion execution.
+# Headers denote source consumption/observation times in one fixed world frame.
+# A successful map service response is NOT evidence of a fresh source timestamp.
+string request_id
+std_msgs/Header state_header
+std_msgs/Header lidar_header
+std_msgs/Header obstacles_header
+float32[8] state
+# Horizontal-major, vertical-minor: 36 x 4, encoding 4m - clipped range.
+float32[144] lidar
+# Five nearest obstacles x ten features; only confirmed empty slots are zero padded.
+float32[50] dynamic_obstacle
+float32[3] direction
+---
+bool success
+string error_code
+string message
+string request_id
+std_msgs/Header state_header
+std_msgs/Header lidar_header
+std_msgs/Header obstacles_header
+string model_version
+string device
+float32[3] normalized_action
+# Raw model velocity in world frame; NOT a flight command.
+float32[3] velocity_world

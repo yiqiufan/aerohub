@@ -1,0 +1,23 @@
+geometry_msgs/Point position
+float64 start_angle
+float64 range
+float64 vfov_min
+float64 vfov_max
+int32 vbeams
+float64 hres
+bool visualize
+---
+bool success
+string error_code
+std_msgs/Header sensor_header
+std_msgs/Header state_header
+uint64 revision
+float64[] points
+
+# Per ray: all traversed cells to hit/range endpoint are known.
+bool[] observed
+
+# Diagnostics only, NOT a NavRL input-acceptance gate.
+bool origin_known
+float64[] first_unknown_distance
+uint32[] known_samples

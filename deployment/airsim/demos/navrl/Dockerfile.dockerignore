@@ -1,0 +1,13 @@
+.git
+**/.git
+**/__pycache__
+**/*.pyc
+log
+dev
+artifacts
+**/workspace
+**/build
+**/install
+**/log
+
+**/.venv
