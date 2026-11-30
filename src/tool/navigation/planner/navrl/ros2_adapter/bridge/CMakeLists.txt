@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(uav_navrl_tool)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS navigation.py DESTINATION lib/${PROJECT_NAME} RENAME navrl_navigation)
+ament_package()
