@@ -1,0 +1,23 @@
+<launch>
+  <!-- relay_only.launch — 仅启动 pos_cmd_relay（适配层新增，冒烟/联调用）。
+       与 adapter_navigation.launch 的差异：不 include 上游 airsim_exploration.launch、
+       不起 airhunt_bridge，总线干净，便于隔离验证 relay 本身的段采集与 TCP 输出。 -->
+  <arg name="init_x" default="-1.04" />
+  <arg name="init_y" default="11.68" />
+  <arg name="init_z" default="2.0" />
+  <arg name="init_yaw" default="0.0" />
+  <arg name="tcp_port" default="28502" />
+  <arg name="self_test" default="false" />
+
+  <node pkg="airhunt_exec_adapter" type="pos_cmd_relay.py" name="pos_cmd_relay" output="screen">
+    <param name="init_x" value="$(arg init_x)" />
+    <param name="init_y" value="$(arg init_y)" />
+    <param name="init_z" value="$(arg init_z)" />
+    <param name="init_yaw" value="$(arg init_yaw)" />
+    <param name="odom_topic" value="/simulator/odom" />
+    <param name="cmd_topic" value="/planning/pos_cmd" />
+    <param name="frame_id" value="world" />
+    <param name="tcp_port" value="$(arg tcp_port)" />
+    <param name="self_test" value="$(arg self_test)" />
+  </node>
+</launch>
