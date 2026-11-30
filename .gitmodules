@@ -92,6 +92,9 @@
 	path = src/tool/navigation/planner/racer/ros2_adapter/native
 	url = https://github.com/Air-Suck/RACER-ROS2.git
 	branch = feat/aerohub-external-execution
+[submodule "avoid_mpc"]
+	path = src/tool/navigation/planner/avoid_mpc/upstream
+	url = https://github.com/SJTU-ViSYS-team/Avoid-MPC.git
 [submodule "navrl"]
 	path = src/tool/navigation/planner/navrl/upstream
 	url = https://github.com/Zhefan-Xu/NavRL.git

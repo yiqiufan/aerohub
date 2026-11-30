@@ -1,0 +1,15 @@
+{
+  "binary_resource": "airsim_playground",
+  "project": "/Game/AerohubOpenField",
+  "settings": "settings.json",
+  "args": [
+    "-vulkan",
+    "-nosound",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-NoMouseCapture",
+    "-ini:Input:[/Script/Engine.InputSettings]:bCaptureMouseOnLaunch=False,DefaultViewportMouseCaptureMode=NoCapture,bDefaultViewportMouseLock=False,DefaultViewportMouseLockMode=DoNotLock",
+    "-AerohubPlaygroundViews"
+  ]
+}

@@ -1,0 +1,11 @@
+# Platform geometry, not upstream core-equivalence fixture parameters.
+# Observed PX4/NH foliage contact at ~0.62m from the vehicle reference;
+# 0.85m includes ~0.23m additional envelope. Candidate, pending forest validation.
+/**:
+  ros__parameters:
+    # Playground UE +X / earth +Y is upstream task +X; fixed earth-origin rotation.
+    # Upstream simulation launch default; finite destination is stopped by task layer.
+    task_mode: forward
+    task_frame_yaw: 1.5707963267948966
+    collision_radius: 0.85
+    waypoint_clearance: 0.85

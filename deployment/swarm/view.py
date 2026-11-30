@@ -73,7 +73,7 @@ def apply_overhead_view(
         radians = math.radians(-yaw)
         relative_x = math.cos(radians) * delta_x - math.sin(radians) * delta_y
         relative_y = math.sin(radians) * delta_x + math.cos(radians) * delta_y
-        primary_camera = primary.setdefault("Cameras", {}).setdefault("0", {})
+        primary_camera = primary.setdefault("Cameras", {}).setdefault("fpv", {})
         primary_camera.update(
             {
                 "X": relative_x,

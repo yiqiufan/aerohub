@@ -5,6 +5,20 @@
 #include <utility>
 
 namespace uav_follow_reference_acro {
+// Preserve a prior clock-covered state when the next sensor sample arrives
+// before its /clock update. No future stamp refreshes this bounded gate.
+class StateStampGate {
+public:
+  void observe(double stamp,double now){
+    if(std::isfinite(stamp)&&std::isfinite(now)&&stamp>0&&stamp<=now&&stamp>=stamp_)stamp_=stamp;
+  }
+  bool valid(double now,double timeout)const{
+    return stamp_>0&&std::isfinite(now)&&now>=stamp_&&now-stamp_<=timeout;
+  }
+  void reset(){stamp_=0;}
+  double stamp()const{return stamp_;}
+private:double stamp_=0;
+};
 // ROS-independent acceptance rules; arrival of invalid/old frames never extends a lease.
 class StreamGate {
 public:

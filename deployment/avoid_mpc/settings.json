@@ -1,0 +1,103 @@
+{
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "ClockType": "SteppableClock",
+  "ApiServerPort": 24574,
+  "Vehicles": {
+    "PX4": {
+      "VehicleType": "PX4Multirotor",
+      "UseSerial": false,
+      "UseTcp": true,
+      "LockStep": true,
+      "LocalHostIp": "127.0.0.1",
+      "TcpPort": 5493,
+      "ControlPortLocal": 15843,
+      "ControlPortRemote": 15883,
+      "Sensors": {
+        "Barometer": {
+          "SensorType": 1,
+          "Enabled": true,
+          "PressureFactorSigma": 0.0001825
+        },
+        "Lidar": {
+          "SensorType": 6,
+          "Enabled": false,
+          "Range": 50,
+          "PointsPerSecond": 200000,
+          "RotationsPerSecond": 10,
+          "NumberOfChannels": 16,
+          "VerticalFOVUpper": 15,
+          "VerticalFOVLower": -15,
+          "HorizontalFOVStart": -180,
+          "HorizontalFOVEnd": 180,
+          "DrawDebugPoints": false,
+          "DataFrame": "SensorLocalFrame",
+          "X": 0,
+          "Y": 0,
+          "Z": 0,
+          "Roll": 0,
+          "Pitch": 0,
+          "Yaw": 0
+        },
+        "imu": {
+          "SensorType": 2,
+          "Enabled": true
+        },
+        "gps": {
+          "SensorType": 3,
+          "Enabled": true,
+          "UpdateLatency": 0.2
+        },
+        "magnetometer": {
+          "SensorType": 4,
+          "Enabled": true
+        }
+      },
+      "Cameras": {
+        "avoid_front": {
+          "X": 0.5,
+          "Y": 0,
+          "Z": -0.01,
+          "Roll": 0,
+          "Pitch": 0,
+          "Yaw": 0,
+          "CaptureSettings": [
+            {
+              "ImageType": 1,
+              "Width": 640,
+              "Height": 480,
+              "FOV_Degrees": 90
+            }
+          ]
+        }
+      },
+      "ControlIp": "127.0.0.1",
+      "X": 42.6,
+      "Y": 160.11,
+      "Z": 0.0,
+      "Yaw": 0,
+      "EnableCollisions": true,
+      "Roll": 0,
+      "Pitch": 0,
+      "Parameters": {
+        "SENS_GPS0_DELAY": 200,
+        "MC_REF_FF": 1.0,
+        "MPC_XY_VEL_MAX": 16.0
+      }
+    }
+  },
+  "ClockSpeed": 1.0,
+  "ViewMode": "FlyWithMe",
+  "RpcEnabled": true,
+  "LocalHostIp": "127.0.0.1",
+  "CameraDefaults": {
+    "CaptureSettings": [
+      {
+        "ImageType": 0,
+        "Width": 1920,
+        "Height": 1080,
+        "FOV_Degrees": 90
+      }
+    ]
+  }
+}

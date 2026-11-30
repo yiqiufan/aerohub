@@ -86,6 +86,12 @@ public:
             node_ptr_->now().seconds(), frame_timeout_, solve_timeout_)) {
           frame_ = *msg;
           last_frame_wall_ = std::chrono::steady_clock::now();
+        } else {
+          RCLCPP_WARN_THROTTLE(node_ptr_->get_logger(), *node_ptr_->get_clock(), 100,
+            "Control gate rejected seq=%lu now=%.9f stamp=%.9f solve=%.9f revision=%lu",
+            static_cast<unsigned long>(msg->sequence), node_ptr_->now().seconds(),
+            seconds(msg->header.stamp), seconds(msg->last_successful_solve),
+            static_cast<unsigned long>(msg->revision));
         }
       });
     clock_progress_ = std::chrono::steady_clock::now();
@@ -94,6 +100,8 @@ public:
       const auto wall = std::chrono::steady_clock::now();
       const double ros = node_ptr_->now().seconds();
       const bool reversed = ros < clock_probe_;
+      if(reversed)state_gate_.reset();
+      state_gate_.observe(seconds(actual_pose_.header.stamp),ros);
       if (ros > clock_probe_) {clock_progress_ = wall;}
       clock_probe_ = ros;
       if (active_ && streaming_ && (reversed ||
@@ -166,12 +174,25 @@ public:
       return fail("platform no longer flying");
     }
     const double state_stamp = seconds(actual_pose_.header.stamp);
-    if (state_stamp <= 0 || state_stamp > now || now - state_stamp > state_timeout_) {
+    state_gate_.observe(state_stamp,now);
+    if (!state_gate_.valid(now,state_timeout_)) {
+      // Preparing controller mode may block the serialized state callback.
+      // Startup may wait for a fresh state, but must never forward a command
+      // from that stale cache. Once streaming, the original deadline applies.
+      if (!streaming_ && std::chrono::duration<double>(wall_now-started_).count() <=
+          startup_timeout_) {return Status::RUNNING;}
+      RCLCPP_ERROR(node_ptr_->get_logger(),"Localization gate now=%.9f latest=%.9f accepted=%.9f age=%.6f",
+        now,state_stamp,state_gate_.stamp(),now-state_gate_.stamp());
       return fail("localization stale");
     }
     if (!gate_.valid(now, frame_timeout_, solve_timeout_)) {
       if (streaming_ || std::chrono::duration<double>(wall_now - started_).count() >
-          startup_timeout_) {return fail("control stream absent, stale or solver unhealthy");}
+          startup_timeout_) {
+        RCLCPP_ERROR(node_ptr_->get_logger(),
+          "Control gate expired now=%.9f stamp=%.9f solve=%.9f sequence=%lu",
+          now,seconds(frame_.header.stamp),seconds(frame_.last_successful_solve),
+          static_cast<unsigned long>(frame_.sequence));
+        return fail("control stream absent, stale or solver unhealthy");}
       return Status::RUNNING;
     }
     if (!prepared_) {
@@ -199,14 +220,26 @@ public:
     // each send through a second, independently scheduled feedback cache.
     geometry_msgs::msg::TwistStamped rates;rates.header=frame_.header;
     rates.twist.angular=frame_.body_rates;
-    thrust_pub_->publish(thrust);
     if (attitude_mode_) {
       geometry_msgs::msg::PoseStamped pose;
       pose.header = frame_.header;
       pose.header.frame_id = frame_.attitude_frame_id;
       pose.pose.orientation = frame_.attitude;
-      pose_pub_->publish(pose);
-    } else {rate_pub_->publish(rates);}
+      // The fixed controller bypass does not transform ATTITUDE references;
+      // Pixhawk interprets its input as local ENU odom. Transform here, at the
+      // original solution time, before publishing either member of the pair.
+      try {
+        geometry_msgs::msg::PoseStamped local;
+        const auto transform=tf_handler_->getTfBuffer()->lookupTransform(
+          node_ptr_->getOdomFrameId(),pose.header.frame_id,
+          rclcpp::Time(pose.header.stamp),rclcpp::Duration::from_seconds(0));
+        tf2::doTransform(pose,local,transform);
+        local.header.stamp=pose.header.stamp;
+        pose_pub_->publish(local);thrust_pub_->publish(thrust);
+      } catch(const tf2::TransformException &) {
+        return fail("ATTITUDE source-to-odom transform unavailable");
+      }
+    } else {thrust_pub_->publish(thrust);rate_pub_->publish(rates);}
     return Status::RUNNING;  // Continuous follow; caller cancels when its task is complete.
   }
 
@@ -270,6 +303,7 @@ private:
     revoke();
     return Status::FAILURE;
   }
+  uav_follow_reference_acro::StateStampGate state_gate_;
   uav_follow_reference_acro::StreamGate gate_;
   rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr pose_pub_;
   rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr rate_pub_;

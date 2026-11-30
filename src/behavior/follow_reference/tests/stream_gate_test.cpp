@@ -2,6 +2,12 @@
 #include "uav_follow_reference_acro/stream_gate.hpp"
 int main() {
   using uav_follow_reference_acro::StreamGate;
+  uav_follow_reference_acro::StateStampGate state;
+  state.observe(10.01,10.0);assert(!state.valid(10.0,.2));
+  state.observe(10,10);assert(state.valid(10,.2));
+  state.observe(10.03,10.02);assert(state.valid(10.02,.2));
+  assert(state.stamp()==10);assert(!state.valid(10.21,.2));
+  assert(!state.valid(9.99,.2));state.reset();assert(!state.valid(10,.2));
   StreamGate gate;
   gate.start("one", 1);
   assert(!gate.accept("old", 1, 1, 10, 10, 10, .1, .1));

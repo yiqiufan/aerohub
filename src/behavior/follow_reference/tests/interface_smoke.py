@@ -3,19 +3,21 @@
 No PX4, no flight dynamics: this tests the ROS contract and lifecycle only.
 """
 import os
+import math
 import signal
 import subprocess
 import sys
 import time
 
 import rclpy
+from ament_index_python.packages import get_package_share_directory
 from rclpy.action import ActionClient
 from rclpy.qos import QoSProfile, DurabilityPolicy, qos_profile_sensor_data
 from as2_msgs.action import FollowReference
 from as2_msgs.msg import ControllerInfo, ControlMode, PlatformInfo, PlatformStatus, Thrust, YawMode
 from as2_msgs.srv import SetControlMode
 from geometry_msgs.msg import TransformStamped, TwistStamped, PoseStamped
-from tf2_ros import TransformBroadcaster
+from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from std_srvs.srv import Trigger
 from uav_follow_reference_acro.msg import ControlFrame, ControlSession
 
@@ -28,7 +30,7 @@ def main():
     sessions, rates, thrusts = [], [], []
     poses = []
     state = {'session': None, 'sequence': 0, 'publish': False, 'revision_offset': 0,
-             'rate_x': 0.2, 'solver_ok': True, 'wrong_mode': False}
+             'rate_x': 0.2, 'solver_ok': True, 'wrong_mode': False, 'publish_state': True}
 
     def set_mode(request, response):
         nonlocal mode
@@ -44,6 +46,14 @@ def main():
     frame_pub = node.create_publisher(ControlFrame, '/drone0/external_acro/control',
                                       qos_profile_sensor_data)
     broadcaster = TransformBroadcaster(node)
+    static_broadcaster = StaticTransformBroadcaster(node)
+    earth_to_odom = TransformStamped()
+    earth_to_odom.header.stamp = node.get_clock().now().to_msg()
+    earth_to_odom.header.frame_id = 'earth'
+    earth_to_odom.child_frame_id = 'drone0/odom'
+    earth_to_odom.transform.rotation.w = math.cos(.2)
+    earth_to_odom.transform.rotation.z = math.sin(.2)
+    static_broadcaster.sendTransform(earth_to_odom)
 
     def session_callback(msg):
         sessions.append(msg)
@@ -74,11 +84,11 @@ def main():
         transform.header.frame_id = 'earth'
         transform.child_frame_id = 'drone0/base_link'
         transform.transform.rotation.w = 1.0
-        broadcaster.sendTransform(transform)
+        if state['publish_state']:broadcaster.sendTransform(transform)
         twist = TwistStamped()
         twist.header.stamp = stamp
         twist.header.frame_id = 'earth'
-        twist_pub.publish(twist)
+        if state['publish_state']:twist_pub.publish(twist)
         session = state['session']
         if state['publish'] and session and session.active:
             msg = ControlFrame()
@@ -121,7 +131,7 @@ def main():
         proc = subprocess.Popen([
             'ros2', 'run', 'uav_follow_reference_acro', 'follow_reference_acro_node',
             '--ros-args', '-r', '__ns:=/drone0',
-            '--params-file', '/repo/src/behavior/follow_reference/config/external_acro.yaml',
+            '--params-file', get_package_share_directory('uav_follow_reference_acro')+'/config/external_acro.yaml',
             '-p', 'external_acro.control_mode:=' + ('attitude' if attitude_mode else 'body_rates'),
             '-p', 'external_acro.output_enabled:=' + ('false' if '--disabled' in sys.argv else 'true'),
         ], start_new_session=True)
@@ -149,10 +159,20 @@ def main():
             assert not rates and not thrusts and not sessions
             print('PASS: output-disabled host rejects goals and publishes no commands')
             return
+        if '--startup-state-gap' in sys.argv:
+            state['publish_state'] = False
+            spin_for(.3)
         sent = client.send_goal_async(goal())
         until(sent.done)
         handle = sent.result()
         assert handle.accepted
+        if '--startup-state-gap' in sys.argv:
+            ended = handle.get_result_async()
+            spin_for(.15)
+            assert not ended.done(), 'transient stale startup state ended the task before startup deadline'
+            assert not rates and not thrusts and not poses, 'stale startup state emitted a command'
+            state['publish_state'] = True
+            spin_for(.1)
         until(lambda: bool(sessions))
         assert sessions[-1].target.point.x == 2.0
         assert sessions[-1].yaw.angle == 0.5
@@ -182,8 +202,9 @@ def main():
             assert mode.control_mode == ControlMode.ATTITUDE
             assert mode.yaw_mode == ControlMode.YAW_ANGLE
             assert not rates
-            assert poses[-1].header.frame_id == 'earth'
-            assert poses[-1].pose.orientation.w == 1.
+            assert poses[-1].header.frame_id == 'drone0/odom'
+            assert abs(poses[-1].pose.orientation.w-math.cos(.2))<1e-6
+            assert abs(poses[-1].pose.orientation.z+math.sin(.2))<1e-6
             state['publish'] = False
             ended = handle.get_result_async()
             until(ended.done)

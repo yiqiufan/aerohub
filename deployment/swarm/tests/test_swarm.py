@@ -126,7 +126,7 @@ class SwarmTopologyTest(unittest.TestCase):
         config["airsim"]["camera"]["primary_view"] = True
         settings = render_airsim_settings(config)
         self.assertEqual("Fpv", settings["ViewMode"])
-        self.assertEqual(-90.0, settings["Vehicles"]["Drone0"]["Cameras"]["0"]["Pitch"])
+        self.assertEqual(-90.0, settings["Vehicles"]["Drone0"]["Cameras"]["fpv"]["Pitch"])
         self.assertTrue(settings["SubWindows"][0]["External"])
 
 
@@ -229,7 +229,23 @@ class OverheadTrackerTest(unittest.TestCase):
         self.assertNotEqual(
             primary[0][1]["position"], primary[1][1]["position"]
         )
-        self.assertTrue(all(call[0] == "0" and call[2] == "Drone0" for call in primary))
+        self.assertTrue(all(call[0] == "fpv" and call[2] == "Drone0" for call in primary))
+
+    def test_distinct_vehicle_local_origins_share_one_camera_frame(self):
+        class Rpc:
+            def __init__(self): self.calls = []
+            def call(self, method, *args):
+                if method == "simGetVehiclePose":
+                    return {"position": {"x_val": 1, "y_val": 2, "z_val": -3},
+                            "orientation": {"w_val": 1, "x_val": 0, "y_val": 0, "z_val": 0}}
+                self.calls.append(args)
+        rpc = Rpc()
+        center = update_camera(rpc, ["A", "B"],
+            {"name": "overhead", "altitude_m": 25}, "A",
+            {"A": (40, 100, 0), "B": (60, 120, 0)})
+        self.assertEqual((51, 112, -3), center)
+        self.assertEqual({"x_val": 51, "y_val": 112, "z_val": -28}, rpc.calls[0][1]["position"])
+        self.assertEqual({"x_val": 10, "y_val": 10, "z_val": -25}, rpc.calls[1][1]["position"])
 
 
 
