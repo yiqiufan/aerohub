@@ -62,19 +62,3 @@ libraries:
       validation: historical_pass
       evidence: log/airsim/resolved/FINAL_VERIFICATION.md
       commit: c420169460e59c396f586320e0e06fc96e387f6e
-  airhunt:
-    name: AirHunt
-    description: 无人机室外主动语义搜索（RA-L 2026）；结合目标描述与飞行代价决定下一步观察点次序，最终闭环完成语义任务
-    kind: planner
-    status: registered
-    implementation:
-      adapter: src/tool/navigation/planner/airhunt/ros2_adapter/airhunt_exec_adapter
-      proxy: src/tool/navigation/planner/airhunt/ros2_adapter/airhunt_exec_adapter/scripts/as2_exec_proxy.py
-      native: src/tool/navigation/planner/airhunt/upstream/ros_ws/src
-    bindings:
-      airsim_px4:
-        validation: scenario_pass
-        reason: M2 脚本形态双飞绿（proxy v3-clock 55739bcb，证据 /data/wjb/airhunt-m2/evidence/m2-flight2-55739bcb/）；本条目为仓库化形态（catalog checkout）首飞证据待补全
-        application: deployment/airsim/demos/airhunt_cabinlake/README.md
-        evidence: log/airsim/airhunt-cabinlake/m2-evidence.md
-    docs: deployment/airsim/libraries.md

@@ -8,7 +8,6 @@
 | [CAT-ORA 空旷场地](catora_open_field/README.md) | `cat_ora` | PC 四机、RoboPi 四机、三 PC 加一 RoboPi | 正常任务、主动取消、实际输出失流；各拓扑范围见详情 |
 | [Swarm 空旷场地](swarm_open_field/README.md) | `swarm_formation` | 两 PC 加一 RoboPi，三机真实 LiDAR | 地面输入检查及完整任务；不代表默认七机验收 |
 | [SUPER forest8](super_forest/README.md) | SUPER | 四方：工作站 Mission → RoboPi SUPER/AS2 → PC PX4/AirSim；保留旧模式 | 四方地面/短程通过；原 forest8 更新拒绝，详见 Validation |
-| [AirHunt CabinLake](airhunt_cabinlake/README.md) | `airhunt` | 飞行 sim(:10)+PX4 容器 + ghost sim(offscreen) ROS1 感知规划栈 → TCP 28502 → AS2 compute/proxy 容器 | 语义目标闭环：verify 全 PASS（proxy_state=LAND/completed/sim_clock fresh）；ROS1 基线对照形态，K2 未迁移 |
 
 ## 任务组合样例（规划中）
 

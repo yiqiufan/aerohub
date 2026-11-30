@@ -1,5 +1,0 @@
-# as2_exec_proxy 启动参数默认值（与 launch/adapter_navigation.launch 一致）
-init_x: 0.0
-init_y: 0.0
-mission_timeout: 900.0
-status_file: /tmp/airhunt-proxy-status.json

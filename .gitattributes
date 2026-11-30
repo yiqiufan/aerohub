@@ -18,7 +18,3 @@ deployment/airsim/demos/racer_multi_ground/** -text whitespace=cr-at-eol
 deployment/airsim/demos/racer_multi_flight/** -text whitespace=cr-at-eol
 cards/planner/racer-single.yaml -text
 cards/planner/racer-dual.yaml -text
-
-# AirHunt repo-ized demo and adapter stay LF (server-side bash/python consumers).
-deployment/airsim/demos/airhunt_cabinlake/** text eol=lf
-src/tool/navigation/planner/airhunt/ros2_adapter/** text eol=lf
