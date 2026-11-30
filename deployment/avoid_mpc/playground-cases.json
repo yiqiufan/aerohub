@@ -1,0 +1,46 @@
+{
+  "package_version": "2026.11.21",
+  "source": "AeroHub Playground reviewed course geometry; station measured along UE +X, takeoff offset 1.5m; NED origin is first takeoff slot",
+  "cases": {
+    "open-field": {
+      "map": "/Game/AerohubOpenField",
+      "spawn_ned_m": [
+        0,
+        0,
+        0
+      ],
+      "forward_distance_m": 20,
+      "marker": "Playground_OpenField_Floor"
+    },
+    "single-obstacle": {
+      "map": "/Game/AerohubObstacleCourse",
+      "spawn_ned_m": [
+        0,
+        0,
+        0
+      ],
+      "forward_distance_m": 21.5,
+      "marker": "Playground_Course_Floor"
+    },
+    "alternating-gaps": {
+      "map": "/Game/AerohubObstacleCourse",
+      "spawn_ned_m": [
+        23,
+        0,
+        0
+      ],
+      "forward_distance_m": 36.5,
+      "marker": "Playground_Course_Floor"
+    },
+    "staggered-forest": {
+      "map": "/Game/AerohubObstacleCourse",
+      "spawn_ned_m": [
+        61,
+        0,
+        0
+      ],
+      "forward_distance_m": 60.5,
+      "marker": "Playground_Course_Floor"
+    }
+  }
+}

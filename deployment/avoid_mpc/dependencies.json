@@ -1,0 +1,11 @@
+{
+  "casadi": {
+    "version": "3.6.4",
+    "platform": "CPython 3.10, Linux x86_64",
+    "filename": "casadi-3.6.4-cp310-none-manylinux2014_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/bc/64/537149ff4f03c977a7442272622f6c470cb34f3a44f9f0d18f9884fb9bfc/casadi-3.6.4-cp310-none-manylinux2014_x86_64.whl",
+    "sha256": "e12311692cf7b950ad06805ca935046202d470bf5f7a151fa1e466d3f1012f25",
+    "role": "build-time model generation and C++ CasADi/IPOPT runtime; numpy from fixed base image",
+    "license": "LGPL-3.0; bundled dependency licenses distributed in the wheel"
+  }
+}

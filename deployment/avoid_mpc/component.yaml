@@ -1,0 +1,142 @@
+schema_version: '0.1'
+id: aerohub.navigation.avoid-mpc
+version: 0.1.0
+source:
+  upstream: src/tool/navigation/planner/avoid_mpc/upstream
+  url: https://github.com/SJTU-ViSYS-team/Avoid-MPC.git
+  revision: 04717780ba6f2a0d5f4daaec4d75290e29d627a8
+  integration: src/tool/navigation/planner/avoid_mpc/ros2_adapter
+  policy: unchanged-upstream-independent-native-Humble
+  license: MIT-native-core; Apache-2.0-project-bridge; CasADi-LGPL-3.0-and-bundled-notices
+provides:
+- navigation/avoid-mpc
+cards:
+- cards/planner/avoid-mpc.yaml
+roles:
+  simulator:
+  - visible-AirSim-1.8.1
+  - dynamic-centroid-overhead-view
+  flight_controller:
+  - PX4-SITL-in-flight_board-v0.1.0
+  compute:
+  - native-dual-KD-map
+  - CasADi-IPOPT-MPC
+  - public-navigation-bridge
+  - FollowReference-ATTITUDE
+  - AS2
+  - AirSim-sensor-adapter
+  workstation:
+  - mission-client
+  - independent-collision-scoring
+  - evidence-collection
+runtime:
+  platform: linux-x86_64
+  base_image: onboard_computer:v0.1.2
+  base_digest: sha256:abd544418551ff53623d58122150ff2e28b50fc9b51a7e22da7e4cce7d9bf49e
+  image: avoid-mpc:pc-candidate
+  image_policy: local-diagnostic-PC-image-identity-checked-against-deterministic-inputs
+  build: .venv/bin/python deployment/avoid_mpc/prepare.py
+  entrypoint: deployment/avoid_mpc/entrypoint.sh
+  compute_runtime: deployment/avoid_mpc/compute.py
+  validation: deployment/avoid_mpc/run.py
+  workstation_client: deployment/avoid_mpc/mission.py
+  dependencies:
+  - ROS-2-Humble
+  - CasADi-3.6.4
+  - IPOPT-bundled-with-locked-wheel
+  - Eigen3
+  - OpenCV-4.5.4
+  - fixed-onboard-AS2
+  - uav_follow_reference_acro
+  - uav_planner_interfaces
+  - uav_motion_resource
+  dependency_lock: deployment/avoid_mpc/dependencies.json
+  resource_profile: avoid_mpc_profile
+  default_scene: airsim_playground
+  scene_profile: deployment/avoid_mpc/profile.json
+  sensor_settings: deployment/avoid_mpc/settings.json
+  namespace: drone0
+  clock: AirSim-sampling-time-via-single-flight-board-clock
+  ports:
+    rpc: 24574
+    px4_tcp: 5493
+    relay: 5593
+    xrce: 8973
+    control_local: 15843
+    control_remote: 15883
+  ros_domain: 192
+  mounts:
+  - generated-config-read-only
+  - evidence-write
+  - shared-motion-lease-directory
+  forbidden_runtime_mounts:
+  - repository
+  - source-workspace
+  - install-overlay
+  - host-dependencies
+  calibration: measure-PX4-hover-throttle-after-stable-native-takeoff-set-avoid_mpc.hover_throttle-through-ROS-parameters
+  image_id: sha256:fb3d8a154826d2c0c973b049f04760bf611fa32978f07251b25158ae3cf7a412
+  input_sha256: d56b3118d6af827cbe3f8e61c5ec5131e5e63cf99a20747b594912753c3cf19d
+interfaces:
+  navigate: /drone0/navigate_to_pose
+  update: /drone0/navigate_to_pose/update_target
+  ready: /drone0/avoid_mpc/ready
+  status: /drone0/avoid_mpc/status
+  execution: /drone0/FollowReferenceBehavior
+  control: /drone0/external_acro/control
+  session: /drone0/external_acro/session
+  depth: /drone0/sensor_measurements/avoid_front/depth_planar/image
+  imu: /drone0/sensor_measurements/imu/data
+lifecycle:
+  start: deployment-starts-prerequisites-and-compute-container-before-task
+  readiness: source-true-with-fresh-sensors-calibration-and-Behavior-server-available
+  stop: cancel-public-action-await-stop_confirmed-before-motion-resource-release
+  stop_confirmation: Behavior-terminal-and-no-source-output-for-0.25s-and-fresh-POSITION-controller-and-speed-below-0.3m_s-for-2s
+  stop_budget_wall_s: 12
+  failure: Behavior-watchdog-revokes-output-requests-hover-task-confirms-physical-stop-or-retains-sticky-motion-owner
+  rollback: disarm-stop-owned-component-select-previous-reviewed-image-and-revalidate-no-in-flight-state-restore
+resources:
+  reads:
+  - PX4-estimated-pose
+  - PX4-estimated-twist
+  - actual-IMU
+  - axial-depth
+  - camera-info
+  - calibrated-TF
+  writes:
+  - exclusive-vehicle-motion-through-Behavior
+  conflicts:
+  - other-motion-Tools
+  - duplicate-Avoid-MPC
+  - competing-Behavior-controllers
+  coupling: native-bridge-and-execution-share-vehicle-session-do-not-restart-independently-in-flight
+validation:
+  status: incomplete
+  migration_delivery: accepted-by-user-2026-11-30
+  matrix: dev/avoid-mpc/validation-matrix.md
+  evidence: dev/avoid-mpc/parameter-search-20261130
+  summary: docs/Avoid-MPC复现验收.md
+  todo: src/tool/navigation/planner/avoid_mpc/TODO.md
+  current_passed:
+  - six-offline-tests-and-real-Humble-load
+  - original-reference-fixed-task-frame-and-public-contract-checks
+  - stage3-requested-2-and-3m_s-two-trials-each
+  - stage3-requested-4_5m_s-round129-completed
+  - stage3-requested-5m_s-round130-completed
+  - rounds129-to131-command-mapping-recording-integrity-land-disarm-cleanup
+  current_failures:
+  - stage3-1m_s-low-progress-and-timeout
+  - stage3-5m_s-round131-unrecovered-height-loss-floor-collision
+  - global-goal-height-instability-round106
+  limitations:
+  - current-source-full-fault-and-recovery-matrix-not-validated
+  - historical-enhanced-implementation-results-not-inherited
+  - forward-axis-goals-only-target-update-not-flight-validated
+  - platform-geometry0_85-and-waypoint0_85-differ-from-upstream
+  - stopping-overshoot-and-near-obstacle-goals-not-validated
+  - requested-speed-not-a-hard-transient-speed-limit
+  - simulation-task-tilt-and-altitude-guards-default-off-not-hardware-config
+  - platform-value-mapping-not-unique-source-identity-or-latency
+  - native-and-bridge-speed-cap-10m_s
+  - linux-x86_64-only-no-RoboPi-or-real-aircraft
+  - no-original-full-scene-paper-statistics-or-ablation-acceptance

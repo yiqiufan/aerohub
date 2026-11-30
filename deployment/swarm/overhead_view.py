@@ -109,6 +109,7 @@ def update_camera(
     vehicles: list[str],
     camera: dict[str, Any],
     primary_vehicle: str | None = None,
+    spawn_offsets: dict[str, tuple[float, float, float]] | None = None,
 ) -> tuple[float, float, float]:
     vehicle_poses = {
         vehicle: rpc.call("simGetVehiclePose", vehicle) for vehicle in vehicles
@@ -116,6 +117,14 @@ def update_camera(
     positions = {
         vehicle: pose_position(pose, vehicle) for vehicle, pose in vehicle_poses.items()
     }
+    # AirSim vehicle poses use each vehicle's initial local NED origin;
+    # external camera locations use the shared scene origin.
+    if spawn_offsets is not None:
+        positions = {
+            vehicle: tuple(value + offset for value, offset in
+                           zip(position, spawn_offsets[vehicle]))
+            for vehicle, position in positions.items()
+        }
     center = centroid(list(positions.values()))
     camera_position = (center[0], center[1], center[2] - camera["altitude_m"])
     world_orientation = downward_quaternion()
@@ -140,7 +149,7 @@ def update_camera(
         )
         rpc.call(
             "simSetCameraPose",
-            "0",
+            "fpv",
             pose_dict(relative_position, relative_orientation),
             primary_vehicle,
             False,
@@ -160,6 +169,10 @@ def run(args: argparse.Namespace) -> int:
     vehicles = list(settings.get("Vehicles", {}))
     if not vehicles:
         raise ValueError("settings require at least one vehicle")
+    spawn_offsets = {
+        name: tuple(float(config.get(axis, 0.0)) for axis in ("X", "Y", "Z"))
+        for name, config in settings["Vehicles"].items()
+    }
     camera = camera_options(
         {
             "name": args.camera_name,
@@ -186,7 +199,7 @@ def run(args: argparse.Namespace) -> int:
     while not stopping:
         started = time.monotonic()
         try:
-            center = update_camera(rpc, vehicles, camera, primary_vehicle)
+            center = update_camera(rpc, vehicles, camera, primary_vehicle, spawn_offsets)
             updates += 1
             consecutive_failures = 0
             if first_center is None:
