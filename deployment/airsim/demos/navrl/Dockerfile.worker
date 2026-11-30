@@ -1,0 +1,20 @@
+ARG COMPUTE_IMAGE=aerohub/navrl:pc-candidate
+FROM ${COMPUTE_IMAGE}
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+# ADD preserves the uv environment's internal hardlinks; COPY expanded them in the failed build.
+ADD artifacts/navrl/model-environment.tar.gz /opt/aerohub/src/basic_function/inference/models/navrl/
+COPY artifacts/navrl/model-environment.json /opt/navrl_app/model-environment.json
+COPY src/basic_function/inference/runtime /opt/aerohub/src/basic_function/inference/runtime
+COPY src/basic_function/inference/models/navrl/*.py /opt/aerohub/src/basic_function/inference/models/navrl/
+COPY src/basic_function/inference/models/navrl/pyproject.toml src/basic_function/inference/models/navrl/uv.lock /opt/aerohub/src/basic_function/inference/models/navrl/
+COPY src/tool/navigation/planner/navrl/source.json /opt/aerohub/src/tool/navigation/planner/navrl/source.json
+COPY src/tool/navigation/planner/navrl/upstream/ros2/navigation_runner/scripts /opt/aerohub/src/tool/navigation/planner/navrl/upstream/ros2/navigation_runner/scripts
+RUN python3 - <<'PY'
+from pathlib import Path
+p=Path('/opt/aerohub/src/basic_function/inference/models/navrl/.venv/lib/python3.10/site-packages')
+for f in p.glob('__editable__*aerohub_inference*'):f.unlink()
+(p/'aerohub_runtime.pth').write_text('/opt/aerohub/src/basic_function/inference/runtime\n')
+PY
+WORKDIR /opt/aerohub/src/basic_function/inference/models/navrl
+ENTRYPOINT [".venv/bin/python"]
+CMD ["-m", "uvicorn", "serve:app", "--host", "127.0.0.1", "--port", "18082"]
