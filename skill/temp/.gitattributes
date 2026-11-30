@@ -1,0 +1,19 @@
+# Preserve the archived bytes used by the SHA-256 manifests.
+/eva-tracker/** text eol=lf
+/multi-convex-mpc/** text eol=lf
+/ros2-design-node-boundaries/** text eol=lf
+/multi-convex-mpc/cur-skill-integrity.json -text !eol whitespace=cr-at-eol
+
+# A unified diff uses a leading space on blank context lines.
+/eva-tracker/cur-skill.patch whitespace=-blank-at-eol,-blank-at-eof
+/multi-convex-mpc/cur-skill.patch whitespace=-blank-at-eol,-blank-at-eof
+
+# The imported Planner snapshots include their original final blank line.
+/eva-tracker/uav-adapt-planner/** whitespace=-blank-at-eof
+/multi-convex-mpc/uav-adapt-planner/** whitespace=-blank-at-eof
+
+# Keep the new index and standalone draft files in their imported line format.
+/.gitattributes text eol=lf
+/README.md text eol=lf
+/UAST/** text eol=lf
+/uav-assess-planner-perception/** text eol=lf

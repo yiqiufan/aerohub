@@ -1,0 +1,13 @@
+SHA-256 (bytes on disk), original and candidate
+b9b0a1ed85585fd5ed2a4704053801f4596b0889adb170d3fafdfac99bb2807a  original   cur-skill/uav-adapt-planner/SKILL.md
+981f17b0cd394695d560bde34cd3759d5036179819b570ff902e87058bbc26c6  candidate  skill/temp/eva-tracker/uav-adapt-planner/SKILL.md
+eb3dbae0383e1964d9753340c883229aa72c79e3904120ef82a394f1c7b0675b  original   cur-skill/uav-adapt-platform-sensors/references/airsim-px4.md
+bce6f093a56a91c584c8d12ee937a57c9c5fef8f5daa86e8e005e247b62ad0fd  candidate  skill/temp/eva-tracker/uav-adapt-platform-sensors/references/airsim-px4.md
+329258db054697b37839728274bf7cb7dcadcc5d4505c2f0a7707e3df18f0869  original   cur-skill/uav-adapt-ros/SKILL.md
+f83f360b95aa231bb0fce35a929436c299957a9634f5afbd8e841687fc052f35  candidate  skill/temp/eva-tracker/uav-adapt-ros/SKILL.md
+72f31ad4056555699186d1a18fcb4dbd42a14a380b1f6467b4a228dab68b952f  original   cur-skill/uav-analyze-repro-architecture/SKILL.md
+823218bb938eae30d7689438c4bd65609d0963acacd405d5999cbe5e0dd55565  candidate  skill/temp/eva-tracker/uav-analyze-repro-architecture/SKILL.md
+5ffc364301d60d7d6c9d08722679d21e9473cd64e78b4fb48c13d68dc929db99  original   cur-skill/uav-validate-pc-runtime/references/execution-diagnostics.md
+7f86bcba40d0529e0975b4ab29601d73725d50cbbde28412bc82b3005348d13d  candidate  skill/temp/eva-tracker/uav-validate-pc-runtime/references/execution-diagnostics.md
+0caa1b883e028b41502813c1fbca1cf785ace3cb988a25ba1f1028ebfc3e91a2  original   cur-skill/uav-validate-pc-runtime/references/validation-cases.md
+3e88c99f1969c8ef2e3c171f2892c90a77f2a40502d3fe3f2bdd39ca75ac4880  candidate  skill/temp/eva-tracker/uav-validate-pc-runtime/references/validation-cases.md

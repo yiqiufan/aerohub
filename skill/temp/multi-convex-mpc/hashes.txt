@@ -1,0 +1,12 @@
+bfbd8b7245ca09a1afec19aa9f04bc0ba95357255f21f50c542acfe19238487e  skill/temp/ros2-design-node-boundaries/SKILL.md
+e689d426f965cfe626b4be5af9ef09a9ba47c2eb2d59bb455501d2ec5cd289d6  skill/temp/multi-convex-mpc/ros2-design-node-boundaries/SKILL.md
+42be5e8a94fe3c3c672ab68afa70389bb21b3db060873094d171c0b9b5547b16  skill/temp/multi-convex-mpc/uav-adapt-planner/references/receding-velocity-output.md
+cb38e209e65ab93ffb964ad4899b1a3ff6722f22ace4468e8e44565d898fedbc  skill/temp/multi-convex-mpc/uav-adapt-planner/references/three-pillar-validation.md
+b9b0a1ed85585fd5ed2a4704053801f4596b0889adb170d3fafdfac99bb2807a  cur-skill/uav-adapt-planner/SKILL.md
+954e298f10cc0cf5690d30ae9862823fbedb031015be43940225e9b6e80eabd9  skill/temp/multi-convex-mpc/uav-adapt-planner/SKILL.md
+f4c710461aadfad75ab0f2a52f21ebaff2b15278366a704d7e0ac81793bef184  skill/temp/multi-convex-mpc/uav-adapt-ros/references/odometry-snapshot.md
+329258db054697b37839728274bf7cb7dcadcc5d4505c2f0a7707e3df18f0869  cur-skill/uav-adapt-ros/SKILL.md
+b81904aed1ce1c80523f2b230b5f68b499d732a33a09a13a8ba4a52e2e136658  skill/temp/multi-convex-mpc/uav-adapt-ros/SKILL.md
+54cb3ae65f7948bc374a7cddf1b97856d5bb6eb90d1734a08d7a8ae1eec9d873  skill/temp/multi-convex-mpc/uav-analyze-repro-architecture/references/detection-to-target-state.md
+72f31ad4056555699186d1a18fcb4dbd42a14a380b1f6467b4a228dab68b952f  cur-skill/uav-analyze-repro-architecture/SKILL.md
+9ce0d5dc13cb4142bbd7fc7d79d9526e14e7524fee31b352302293ed7ea4ee0f  skill/temp/multi-convex-mpc/uav-analyze-repro-architecture/SKILL.md

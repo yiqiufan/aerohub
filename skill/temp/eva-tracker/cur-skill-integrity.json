@@ -1,0 +1,18 @@
+{
+  "formal_directory": "cur-skill",
+  "file_count": 68,
+  "snapshot_before_sha256": "f4369e370dc983cf991f04d26223e88bf69741a500e94b94ee03055de15cd7f0",
+  "snapshot_after_sha256": "f4369e370dc983cf991f04d26223e88bf69741a500e94b94ee03055de15cd7f0",
+  "hash_convention": "SHA-256 of compact UTF-8 sorted JSON mapping relative file paths to raw SHA-256",
+  "repository_baseline_commit": "f17db8ac46d4fb170d13dc93f1b09a721780a571",
+  "repository_subdirectory": "eva-tracker-delivery/skill",
+  "files_matching_git_blobs_after_optional_crlf_normalization": 68,
+  "original_and_candidate_pairs_verified": 5,
+  "latest_candidate_update": {
+    "date": "2026-11-29",
+    "file_count": 68,
+    "snapshot_before_sha256": "d5d59791ecf0e250306d2f63fbafcc3f5f34833c0c683e60acc79835c3e059f7",
+    "snapshot_after_sha256": "d5d59791ecf0e250306d2f63fbafcc3f5f34833c0c683e60acc79835c3e059f7",
+    "original_and_candidate_pairs_verified": 6
+  }
+}

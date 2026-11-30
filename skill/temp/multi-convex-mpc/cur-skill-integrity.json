@@ -1,0 +1,12 @@
+{
+  "cur-skill/uav-analyze-repro-architecture/SKILL.md": "72f31ad4056555699186d1a18fcb4dbd42a14a380b1f6467b4a228dab68b952f",
+  "cur-skill/uav-analyze-repro-architecture/references/integration-cases.md": "2762d997e6171fd01d8dff690d2bad292e08051b974885ce2288479aabdab129",
+  "cur-skill/uav-adapt-ros/SKILL.md": "329258db054697b37839728274bf7cb7dcadcc5d4505c2f0a7707e3df18f0869",
+  "cur-skill/uav-adapt-ros/references/interface-cases.md": "d12e72a6fb09a7f3621b49910442ad8b23c883ae95ed04c824bfe34917d0fd0e",
+  "cur-skill/uav-adapt-ros/references/ros1-to-humble-cases.md": "038f262dcec813c18d0a86d5b9ec86f8d1ec5e00c82eb43c45984d56d4c614eb",
+  "cur-skill/uav-adapt-ros/references/ros1-to-humble.md": "c9dc0d30ead109f12bebdaae6c126552ace9c3aef78f4159324a2e943c6ddb3b",
+  "cur-skill/uav-adapt-planner/SKILL.md": "b9b0a1ed85585fd5ed2a4704053801f4596b0889adb170d3fafdfac99bb2807a",
+  "cur-skill/uav-adapt-planner/assets/migration-record.md": "fa260942bf8c54eba3fbf129b5866a475715f9b24bc76bcf570425e21b0a64f6",
+  "cur-skill/uav-adapt-planner/references/planner-contract.md": "3cf4434fb331cd207b82bac3ccd82dba0a86a21539b85185d4306df17b3a68b3",
+  "skill/temp/ros2-design-node-boundaries/SKILL.md": "bfbd8b7245ca09a1afec19aa9f04bc0ba95357255f21f50c542acfe19238487e"
+}
