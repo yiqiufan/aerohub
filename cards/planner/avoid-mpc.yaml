@@ -1,0 +1,70 @@
+schema_version: '1.0'
+id: navigation/avoid-mpc
+version: 0.1.0
+type: tool
+name: Avoid-MPC navigation
+description: Native Humble migration of upstream edge/MPC with a fixed task frame
+  and original forward mode. The task Bridge stops continuous forward at a finite
+  destination. Our Playground stage3 passed two trials each at requested 2 and 3m/s,
+  and one trial at 4.5m/s. At requested 5m/s one trial completed and one hit the
+  floor; stable 5m/s operation is not established. Simulation task tilt and altitude
+  guards default off; hardware safety is unvalidated. Geometry/threshold are
+  0.85/0.85, differing from upstream defaults. Forward-axis goals only. Stopping
+  overshoot, the original 1m/s stall, the fault matrix and upstream performance
+  claims remain open. Migration delivery is accepted; full reproduction is incomplete.
+implementation:
+  component_id: aerohub.navigation.avoid-mpc
+  manifest: deployment/avoid_mpc/component.yaml
+  shared_runtime: avoid-mpc-navigation-stack
+  coupled_capabilities: []
+inputs:
+- id: pose
+  capability_type: state/self/pose/3d
+- id: twist
+  capability_type: state/self/twist/3d
+- id: imu
+  capability_type: sensor/imu/inertial/6dof
+- id: depth
+  capability_type: sensor/camera/depth/axial-image
+- id: camera_info
+  capability_type: sensor/camera/depth/camera-info
+- id: controller
+  capability_type: control/controller/status
+outputs:
+- id: ready
+  capability_type: diagnostics/readiness/bool
+- id: health
+  capability_type: diagnostics/health/text
+interfaces:
+- id: navigate
+  role: functional_operation
+  interaction: managed_task
+  protocol: ros2_action
+  schema: uav_planner_interfaces/action/NavigateToPose
+  parameter_schema: src/tool/navigation/interfaces/action/NavigateToPose.action
+- id: update_target
+  role: functional_operation
+  interaction: request_response
+  protocol: ros2_service
+  schema: uav_planner_interfaces/srv/UpdateNavigationTarget
+  parameter_schema: src/tool/navigation/interfaces/srv/UpdateNavigationTarget.srv
+lifecycle:
+  management: system_managed
+  operations:
+    start: null
+    status: null
+    stop: null
+hardware_requirements:
+- hardware_type: compute/cpu/x86-64
+- hardware_type: sensor/camera/depth
+- hardware_type: sensor/imu/6dof
+- hardware_type: flight-controller/px4
+resource_access:
+  reads:
+  - vehicle/self-state
+  - vehicle/depth
+  - vehicle/imu
+  - vehicle/controller-status
+  shared_writes: []
+  exclusive_writes:
+  - vehicle/motion
