@@ -1,0 +1,15 @@
+# Build with a cooked AirSim 1.8.1 Blocks LinuxNoEditor directory as the context.
+ARG BASE=ghcr.io/popc0rn7/aerohub/onboard-computer@sha256:964048afd46a9d394aa771d801d48b57de8a2b2665979b1ba6f2b5e273f9adb9
+FROM ${BASE}
+USER root
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      xvfb xauth x11-xkb-utils libvulkan1 libgl1 libxrandr2 libxcursor1 libxi6 libxss1 \
+      libxinerama1 libxkbcommon-x11-0 libnss3 libasound2 libpulse0 && \
+    rm -rf /var/lib/apt/lists/*
+COPY Engine /opt/blocks/Engine
+COPY Blocks /opt/blocks/Blocks
+RUN chmod -R a+rX /opt/blocks && chmod +x /opt/blocks/Blocks/Binaries/Linux/Blocks && \
+    test -n "$(find /opt/blocks/Blocks/Content/Paks -name '*.pak' -print -quit)"
+ENV HOME=/tmp
+WORKDIR /tmp
+USER 1000:1000

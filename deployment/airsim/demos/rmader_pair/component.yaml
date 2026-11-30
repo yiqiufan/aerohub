@@ -1,0 +1,29 @@
+schema_version: "0.1"
+id: aerohub.planner.rmader-pair
+version: "0.1.0"
+source:
+  upstream: https://github.com/mit-acl/rmader.git
+  upstream_revision: c8d01dbeff228bba0a764f22d5c40c9a623bc6d2
+  revision: null
+  adapter: src/tool/navigation/planner/rmader/ros2_adapter/bridge
+  license: BSD-3-Clause
+provides: [planner.rmader-pair]
+cards: [cards/planner/rmader-pair.yaml]
+roles:
+  simulator: AirSim 1.8.1 Blocks
+  flight_controller: PX4 SITL per vehicle
+  compute: One onboard container per UAV with native RMADER, AS2 and the execution adapter
+  workstation: External mission client and known obstacle predictor
+runtime:
+  platform: linux/amd64
+  ros: humble
+  optimizer: NLopt 2.7.1
+  build: deployment/airsim/demos/rmader_pair/build.py
+  prepare: deployment/airsim/demos/rmader_pair/prepare.py
+  launch: deployment/airsim/demos/rmader_pair/onboard.launch.py
+  topology: deployment/airsim/demos/rmader_pair/swarm.yaml
+  flight_test: deployment/airsim/demos/rmader_pair/flight.py
+validation:
+  stage: partial
+  reproduction_guide: deployment/airsim/demos/rmader_pair/README.md
+  limitations: [local-native-candidate, unpublished-native-fork, clean-checkout-verification-pending, known-obstacle-motion, pc-only]

@@ -1,0 +1,4 @@
+completion:
+  position_tolerance: 0.25
+  hold_duration: 1.0
+  task_timeout: 90.0

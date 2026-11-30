@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(rmader_as2_adapter)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS online_adapter.py DESTINATION lib/${PROJECT_NAME} RENAME online_adapter)
+install(FILES curve.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS fleet_odometry.py DESTINATION lib/${PROJECT_NAME} RENAME fleet_odometry)
+ament_package()

@@ -1,0 +1,18 @@
+schema_version: 1
+deployment: {stage: pc_simulation}
+fleet: {vehicle_count: 2, name_prefix: drone, airsim_name_prefix: Drone, initial_spacing_m: 8.0}
+nodes:
+  onboard_computer:
+    image: aerohub/rmader-pair:local
+    launch_command: [docker, compose, -f, "{output}/compose.yaml", up, --no-deps, "{vehicle}"]
+coordination: {mode: decentralized}
+# This profile deploys the compute component. The flight fixture supplies the workstation.
+ground_station: {required: false, placement: pc}
+airsim:
+  scene_resource: airsim_source
+  project: Unreal/Environments/Blocks/Blocks.uproject
+  base_settings: ../../../../simulator/airsim/config/settings/px4-single.json
+  rpc_port: 41451
+  ports: {tcp_base: 4560, control_local_base: 14540, control_remote_base: 14580, px4_instance_base: 0, px4_system_id_base: 135, xrce_agent_base: 8888}
+  camera: {name: swarm_overhead, altitude_m: 25, fov_degrees: 90, update_hz: 5}
+validation: {startup_timeout_s: 60, smoke_duration_s: 30}

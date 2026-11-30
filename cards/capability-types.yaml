@@ -833,3 +833,31 @@ capability_types:
       coordinate_frame: image_and_configured_world_frame
       axes: frame_defined
       timestamp: image_and_depth_measurement_times
+
+  - id: planning/trajectory/rmader-occupancy/3d
+    name: RMADER peer occupancy
+    description: With is_agent true, pwp carries the vehicle's piecewise cubic occupancy and bbox its full body dimensions. Agent and trajectory IDs identify a plan, and is_committed distinguishes a proposal from a commitment.
+    transport:
+      protocol: ros2_topic
+      schema: rmader_msgs/msg/DynTraj
+      qos: {reliability: reliable, durability: volatile, history: keep_last, depth: 100}
+    semantics:
+      unit_system: SI
+      units: {position: m, bounding_box: m, knots: s}
+      coordinate_frame: fixed_fleet_world
+      axes: ENU
+      timestamp: publication_stamp_and_absolute_knots_on_shared_ros_clock
+
+  - id: perception/obstacle/rmader-known-motion/3d
+    name: Known obstacle motion for RMADER
+    description: With is_agent false, the obstacle ID is distinct from fleet member IDs. The three function expressions give its ENU position at simulation time t, and bbox gives its full dimensions.
+    transport:
+      protocol: ros2_topic
+      schema: rmader_msgs/msg/DynTraj
+      qos: {reliability: reliable, durability: volatile, history: keep_last, depth: 100}
+    semantics:
+      unit_system: SI
+      units: {position: m, bounding_box: m, time: s}
+      coordinate_frame: fixed_fleet_world
+      axes: ENU
+      timestamp: prediction_publication_time
