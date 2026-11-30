@@ -8,11 +8,18 @@
 
 完成条件：源码版本可追溯，输入输出及时间、坐标系、车辆顺序、目标归属语义已列明；真实 ROS 1 基线可运行，或缺失条件已明确记录。
 
+## native 与上游的归属
+
+以子模块锁定并保持原上游工作树干净，在本项目 `ros2_adapter/native/` 独立维护 Humble 实现，保留算法来源、许可和数值对照。ROS 版本迁移本身不要求创建 Fork，也不要求保留 ROS 1 API 兼容；只有实际需要修改所接入的上游源码时才进入项目约定的 Fork 流程。
+
+原版完整场景暂不可运行时，可以先独立编译原始核心、调用未改的原版模型，与 native 用固定输入做数值对照。分别报告核心对照与完整场景基线状态，前者不能替代动力学闭环。
+
 ## Humble 实现
 
 - 用 `ament_cmake` / `ament_python` 替代 catkin，更新 `package.xml`。自定义接口使用 `rosidl_generate_interfaces`、运行时依赖和 `rosidl_interface_packages` 组；同包 C++ 节点链接生成的 typesupport target。
 - 同包既生成消息又构建库时，让 C++ 库 target 与接口生成 target 使用不同名字；原 ROS 1 库可能与包同名，直接照搬会发生 target 冲突。
 - 先检查算法实际用到的类型，再移除间接 ROS 1 头文件依赖。保留算法计算，独立实现 `rclcpp` / `rclpy` 封装。节点名、私有名称解析和服务路径需要运行时检查。
+- Python 节点保存任务句柄时先检查 `rclpy.Node` 已有属性；例如 `handle` 是节点只读属性，使用 `task_handle` 等职责明确的名称，并实际实例化节点验证。
 - Humble 的 `ament_target_dependencies` 与 `target_link_libraries` 签名须一致；若出现 keyword/plain 混用错误，统一同一 target 的调用签名。
 - 将参数顺序错误等已有缺陷与版本迁移分开记录和验证。用不相等的参数值检验顺序；不要仅凭编译成功判断语义正确。
 - 有共享可变状态的算法先使用串行回调；若代理线程等待异步 ROS 2 调用，让独立 executor 推进回调，并给等待设超时。
