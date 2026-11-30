@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/Zhefan-Xu/NavRL.git",
+  "commit": "3725bcc2e7c1be4ecf1455d922299ae85042603a",
+  "role": "project-maintained native safe-action implementation; upstream reference unchanged",
+  "baseline_files": {
+    "include/navigation_runner/safeAction.h": "8956c62f25fcec2f46d2dd27c6b2b486ecf0057e3ba1a1bc3fd67a3b8bb35f80",
+    "include/navigation_runner/solver.h": "e704c1d020673215a8e933b01eef012b1215cd36e1134eb639c23e32e32f0f21",
+    "include/navigation_runner/utils.h": "7a9e101e3bd16ae6fd47b83a65502b1114ad229f3dc410835b8516166f2ae719",
+    "include/navigation_runner/safeAction.cpp": "51374e02771024e8bbe0cdf9079ffdd2c85b4b9761b431e9bfeac19e936d763e",
+    "src/safe_action_node.cpp": "a160269def94a7233088fb2000b8484b7c84236852a283d254ba4520102f6410",
+    "srv/GetSafeAction.srv": "d20014ab07d92b3268fc3f4c6b1d7fd1cb4d2bf4a956b7ebb9706383513ce08b"
+  }
+}

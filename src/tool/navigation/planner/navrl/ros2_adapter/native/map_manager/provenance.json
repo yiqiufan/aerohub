@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/Zhefan-Xu/NavRL.git",
+  "commit": "3725bcc2e7c1be4ecf1455d922299ae85042603a",
+  "role": "native C++ perception migration; no model weights or training sources",
+  "baseline_files": {
+    "include/map_manager/occupancyMap.cpp": "5a623cbf19daf980d7d72201cb4890c725699462798eae26b541e0fc2fd89b86",
+    "include/map_manager/ESDFMap.cpp": "56670f9ed2efee1373f438d82e49f3289284b307d4ae0bac873e12767da30d79",
+    "include/map_manager/ESDFMap.h": "b6cef4c495351ab2fae0f525576ee33296060f1237c08634b2093bc53e445068",
+    "include/map_manager/occupancyMap.h": "860328d6cd9a64cd17e8cee3b383f53c9b91fc0db1180baa7742c0d83be83ac9",
+    "include/map_manager/raycast/raycast.cpp": "c59eec06ae26da1099e5564a8fd13485af8e95c6b81ce79a59d902372d6515fe",
+    "include/map_manager/raycast/raycast.h": "3e969b356b193dbd3260fa415809120addc644829f2cab676422ce3d6de24791",
+    "include/map_manager/clustering/obstacleClustering.h": "504bccc1f72e07ee63ad9046f91b936b4d53b4c5b0edffb2b5fe6565e8574100",
+    "include/map_manager/clustering/Kmeans.h": "344d5f3d691584311ec1f9383900183b3f1d76cc006555f643eeb579b42211b9",
+    "include/map_manager/clustering/DBSCAN.h": "cadc3fe12cf9fe1b5cc7f67fac24921eb1fbfb94deb8bd2e22f2ec1d8c1ff6e1",
+    "include/map_manager/clustering/Kmeans.cpp": "bad62445087e0cae4298760fd383aefb36df2f022c453fc3f35358b9b6857308",
+    "include/map_manager/clustering/obstacleClustering.cpp": "ab6185a55621c662a23d762ff62a6b3d2ccc34681d8b1e30a1d1b2042f098eae",
+    "src/esdf_map_node.cpp": "4df577b7aad67e4404a03c6effde0e240b16c687917e8a8b4e8b98d5cdc7d125",
+    "src/occupancy_map_node.cpp": "018c6c93bfbd3ae69e5a637915741b005164ee0a42cdc610e2f3d2a4ec6c33c5",
+    "srv/CheckPosCollision.srv": "897880e7fe55d913d67715559c631c1702371c4a958f8f3cc58f8e6401e3cbb6",
+    "srv/GetStaticObstacles.srv": "b118e31bc7f54aab55b07b93c06390e8dff7c02d9b2d0ee3a26c01f0656d34af",
+    "srv/RayCast.srv": "28e1b54d29503ed77a5bdc566bc6f9827d73a466e383a752bf1eb9f2260845c7",
+    "cfg/map_param.yaml": "9339ad47a61181efa5f0af934bdae7b10c2d943e64618d47f9a3c0ec6dccb320",
+    "CMakeLists.txt": "8035c1437083be628ab73a8d07023bb052c31c1c5ec53cba81cd4e8a186d5b42",
+    "package.xml": "141fafcbde91c8d07c4dab397d18dc0c11f1f32a2b574ab376688d1d4af171b2"
+  }
+}
